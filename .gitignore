@@ -1,0 +1,6 @@
+# Fichiers système macOS et secrets à ne JAMAIS pousser sur GitHub
+.DS_Store
+.env
+*.key
+*.pem
+node_modules/
