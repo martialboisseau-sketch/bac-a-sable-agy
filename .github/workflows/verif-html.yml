@@ -1,0 +1,20 @@
+name: Verification automatique HTML
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verifier-page:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recuperer le depot
+        uses: actions/checkout@v4
+
+      - name: Verifier que index.html existe et contient un titre
+        run: |
+          test -f index.html
+          grep -q "<title>" index.html
+          echo "Verification OK : index.html est present et contient une balise title."
